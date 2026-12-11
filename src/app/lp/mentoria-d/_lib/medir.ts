@@ -7,7 +7,7 @@ import type { EventoVsl } from "@/lib/vsl-metricas";
  * Sem dado pessoal: o visitante é um id aleatório guardado no navegador, só pra
  * contar pessoas em vez de recarregamentos.
  */
-const CAMPANHA = "mentoria";
+const CAMPANHA = "mentoria-d";
 const CHAVE_VISITANTE = "vsl_visitante";
 // Por campanha: com uma chave só, quem passou pela VSL da Black na mesma sessão
 // traria as UTMs de lá pra cá.

@@ -14,8 +14,8 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Mentoria",
   description: "Assista ao vídeo e conheça a Mentoria.",
-  // Público em riseeducacao.com.br/mentoria (rewrite do proxy).
-  alternates: { canonical: "https://www.riseeducacao.com.br/mentoria" },
+  // Público em riseeducacao.com.br/mentoria-d (rewrite do proxy).
+  alternates: { canonical: "https://www.riseeducacao.com.br/mentoria-d" },
 };
 
 /**

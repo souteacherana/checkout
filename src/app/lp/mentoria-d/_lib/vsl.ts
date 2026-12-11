@@ -1,5 +1,5 @@
 /**
- * Configuração da VSL da Mentoria (riseeducacao.com.br/mentoria).
+ * Configuração da VSL da Mentoria (riseeducacao.com.br/mentoria-d).
  */
 
 /**
