@@ -6,7 +6,7 @@
  * ID do vídeo no Panda (o `v=` do link de embed). Se ficar vazio, a página
  * mostra um aviso no lugar do player.
  */
-export const VIDEO_ID: string = "";
+export const VIDEO_ID: string = "bd9534bf-1de5-4c3b-b665-b161a712e3b9";
 
 /** O iframe precisa do prefixo "panda-" no id. */
 export const IFRAME_ID = `panda-${VIDEO_ID || "mentoria-u"}`;
@@ -23,6 +23,6 @@ const WHATSAPP = "556791286394";
  * Mensagem que já vem escrita no WhatsApp. É o mesmo número da campanha da
  * Black, então precisa citar a Mentoria pra equipe saber de onde a pessoa veio.
  */
-const MENSAGEM = "Olá! Assisti ao vídeo e quero saber mais sobre a Mentoria.";
+const MENSAGEM = "Oi! Vi o vídeo da Mentoria (U) e quero saber como participar.";
 
 export const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=${WHATSAPP}&text=${encodeURIComponent(MENSAGEM)}&type=phone_number&app_absent=0`;

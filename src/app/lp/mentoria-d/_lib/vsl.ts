@@ -23,6 +23,6 @@ const WHATSAPP = "556791286394";
  * Mensagem que já vem escrita no WhatsApp. É o mesmo número da campanha da
  * Black, então precisa citar a Mentoria pra equipe saber de onde a pessoa veio.
  */
-const MENSAGEM = "Olá! Assisti ao vídeo e quero saber mais sobre a Mentoria.";
+const MENSAGEM = "Olá! Assisti ao vídeo da Mentoria (D) e quero saber mais.";
 
 export const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=${WHATSAPP}&text=${encodeURIComponent(MENSAGEM)}&type=phone_number&app_absent=0`;
