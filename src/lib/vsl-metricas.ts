@@ -4,7 +4,7 @@
  * Produtos de captação cujo slug está aqui mostram o funil da VSL no painel em
  * vez da lista de leads.
  */
-export const CAMPANHAS_VSL = ["blackdateacher"];
+export const CAMPANHAS_VSL = ["blackdateacher", "mentoria"];
 
 export const EVENTOS_VSL = ["acesso", "play", "pitch", "clique"] as const;
 export type EventoVsl = (typeof EVENTOS_VSL)[number];
