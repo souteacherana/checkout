@@ -1,0 +1,149 @@
+/* Formulário das VSLs da Mentoria (compartilhado por mentoria-d, -t e -u).
+   Escopado em .lp-mentoria, como o resto. */
+
+.lp-mentoria .mf-janela {
+  width: min(92vw, 460px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 30px 26px 26px;
+  border: 1px solid var(--ouro-linha);
+  border-top: 4px solid var(--ouro);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--tinta);
+  box-shadow: 0 24px 60px rgba(30, 24, 8, 0.28);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.lp-mentoria .mf-janela::backdrop {
+  background: rgba(24, 20, 10, 0.55);
+}
+
+.lp-mentoria .mf-fechar {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--tinta-suave);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lp-mentoria .mf-janela h2 {
+  margin: 0 0 4px;
+  padding-right: 28px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lp-mentoria .mf-intro {
+  margin: 0 0 18px;
+  color: var(--tinta-suave);
+  font-size: 15px;
+}
+
+.lp-mentoria .mf-janela label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lp-mentoria .mf-janela input[type="text"],
+.lp-mentoria .mf-janela input[type="tel"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 12px 14px;
+  border: 1.5px solid #d9d2bf;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--tinta);
+  /* 16px evita o zoom automático do iPhone ao focar. */
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.lp-mentoria .mf-janela input:focus-visible {
+  outline: none;
+  border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.28);
+}
+
+.lp-mentoria .mf-armadilha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lp-mentoria .mf-erro {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #a31b1b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lp-mentoria .mf-enviar {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lp-mentoria .mf-enviar:hover:not(:disabled) {
+  background: var(--verde-hover);
+}
+
+.lp-mentoria .mf-enviar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.lp-mentoria .mf-pronto {
+  padding: 8px 0 0;
+  text-align: center;
+}
+
+.lp-mentoria .mf-pronto p {
+  margin: 8px 0 22px;
+  color: var(--tinta-suave);
+  font-size: 16px;
+}
+
+.lp-mentoria .mf-pronto h2 {
+  padding-right: 0;
+}
+
+.lp-mentoria .mf-selo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+}

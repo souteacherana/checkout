@@ -1,8 +1,8 @@
 import PandaVsl from "./_components/PandaVsl";
-import BotaoWhatsApp from "./_components/BotaoWhatsApp";
+import BotaoFormulario from "./_components/BotaoFormulario";
 
 /**
- * VSL da Mentoria: headline, vídeo e, a partir do pitch, o botão do WhatsApp.
+ * VSL da Mentoria: headline, vídeo e, a partir do pitch, o botão que abre o formulário.
  *
  * A headline é provisória, até chegar o texto definitivo.
  */
@@ -16,7 +16,7 @@ export default function MentoriaVsl() {
         <div className="vsl-divisor" aria-hidden="true">
           <span />
         </div>
-        <PandaVsl oferta={<BotaoWhatsApp />} />
+        <PandaVsl oferta={<BotaoFormulario />} />
       </div>
       {/*
         Captura de UTMs do Panda (Analytics > UTM). Vai no HTML pra já estar

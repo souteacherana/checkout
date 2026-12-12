@@ -7,7 +7,7 @@ import type { EventoVsl } from "@/lib/vsl-metricas";
  * Sem dado pessoal: o visitante é um id aleatório guardado no navegador, só pra
  * contar pessoas em vez de recarregamentos.
  */
-const CAMPANHA = "mentoria-t";
+export const CAMPANHA = "mentoria-t";
 const CHAVE_VISITANTE = "vsl_visitante";
 // Por campanha: com uma chave só, quem passou pela VSL da Black na mesma sessão
 // traria as UTMs de lá pra cá.
@@ -34,7 +34,7 @@ function visitante(): string {
  * UTMs do link do anúncio. Ficam guardadas na sessão pra quem recarrega a página
  * sem os parâmetros continuar atribuído ao anúncio.
  */
-function utms(): Record<string, string> {
+export function utms(): Record<string, string> {
   const daUrl = Object.fromEntries(
     UTMS.flatMap((c) => {
       const v = new URLSearchParams(window.location.search).get(c);

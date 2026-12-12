@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { PLAYER_ORIGIN } from "./_lib/vsl";
 import "./mentoria.css";
+import "../_mentoria/formulario.css";
 
 // Itálico extra-negrito (800) é o destaque dourado dos criativos.
 const montserrat = Montserrat({

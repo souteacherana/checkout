@@ -111,6 +111,30 @@ export type LeadRow = {
   deleted_at: string | null;
 };
 
+/** Respostas do formulário das VSLs da Mentoria (migração 029). */
+export type MentoriaRespostaRow = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  /** Slug da página: mentoria-d, mentoria-t ou mentoria-u. */
+  campanha: string;
+  nome: string;
+  /** Só dígitos, com DDD. */
+  telefone: string;
+  instagram: string;
+  num_alunos: string;
+  faturamento: string;
+  carga_horaria: string;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  utm_content: string | null;
+  utm_term: string | null;
+  fbclid: string | null;
+  gclid: string | null;
+  deleted_at: string | null;
+};
+
 export type AplicacaoRow = {
   id: string;
   created_at: string;
@@ -313,6 +337,7 @@ export interface Database {
       products: TableDef<ProductRow>;
       leads: TableDef<LeadRow>;
       aplicacoes: TableDef<AplicacaoRow>;
+      mentoria_respostas: TableDef<MentoriaRespostaRow>;
       vsl_eventos: TableDef<VslEventoRow>;
       user_roles: TableDef<UserRoleRow>;
       mentorados: TableDef<MentoradoRow>;

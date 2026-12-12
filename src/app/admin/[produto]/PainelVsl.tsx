@@ -2,20 +2,32 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, MessageCircle, Play, Target } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Eye, MessageCircle, MousePointerClick, Play, Target } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { supabase } from "@/lib/supabase";
 import { PeriodFilter, rangeFromDays, type DateRange } from "@/components/PeriodFilter";
 import type { EventoVsl, MetricasVsl } from "@/lib/vsl-metricas";
+import { CAMPANHAS_MENTORIA } from "@/lib/mentoria-form";
+import type { MentoriaRespostaRow } from "@/lib/database.types";
+import PainelRespostas from "./PainelRespostas";
 
 /** Mesma cor validada do painel de leads. */
 const COR = "#c81010";
 
-const ETAPAS: { evento: EventoVsl; rotulo: string; Icone: typeof Eye }[] = [
+type Etapa = { evento: EventoVsl | "envio"; rotulo: string; Icone: typeof Eye };
+
+const ETAPAS: Etapa[] = [
   { evento: "acesso", rotulo: "Acessos", Icone: Eye },
   { evento: "play", rotulo: "Deram play", Icone: Play },
   { evento: "pitch", rotulo: "Chegaram ao pitch", Icone: Target },
   { evento: "clique", rotulo: "Clicaram no WhatsApp", Icone: MessageCircle },
+];
+
+/** VSLs da Mentoria: o botão abre um formulário, e o envio é a última etapa. */
+const ETAPAS_COM_FORMULARIO: Etapa[] = [
+  ...ETAPAS.slice(0, 3),
+  { evento: "clique", rotulo: "Clicaram no botão", Icone: MousePointerClick },
+  { evento: "envio", rotulo: "Enviaram o formulário", Icone: ClipboardCheck },
 ];
 
 const pct = (parte: number, todo: number) =>
@@ -59,6 +71,37 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
   const [periodo, setPeriodo] = useState<DateRange>(() => rangeFromDays(30));
   const [dados, setDados] = useState<MetricasVsl | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const comFormulario = CAMPANHAS_MENTORIA.includes(slug);
+  const etapas = comFormulario ? ETAPAS_COM_FORMULARIO : ETAPAS;
+  const [respostas, setRespostas] = useState<MentoriaRespostaRow[]>([]);
+  const [erroRespostas, setErroRespostas] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!comFormulario) return;
+    const carregar = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      const resposta = await fetch(`/api/admin/mentoria-respostas?campanha=${encodeURIComponent(slug)}`, {
+        headers: { Authorization: `Bearer ${session?.access_token ?? ""}` },
+      });
+      const corpo = await resposta.json().catch(() => null);
+      if (!resposta.ok) {
+        setErroRespostas(corpo?.erro ?? "Não foi possível carregar as respostas.");
+        return;
+      }
+      setRespostas(corpo.respostas);
+    };
+    carregar().catch(() => setErroRespostas("Não foi possível carregar as respostas."));
+  }, [slug, comFormulario]);
+
+  // As respostas vêm todas de uma vez (como em PainelLeads): o período filtra aqui.
+  const respostasNoPeriodo = useMemo(() => {
+    const de = periodo.from ?? -Infinity;
+    const ate = periodo.to ?? Infinity;
+    return respostas.filter((r) => {
+      const t = new Date(r.created_at).getTime();
+      return t >= de && t <= ate;
+    });
+  }, [respostas, periodo]);
 
   useEffect(() => {
     const carregar = async () => {
@@ -81,10 +124,12 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
   }, [slug, periodo]);
 
   const pessoas = useMemo(() => {
-    const m = new Map<EventoVsl, { eventos: number; visitantes: number }>();
+    const m = new Map<string, { eventos: number; visitantes: number }>();
     for (const f of dados?.funil ?? []) m.set(f.evento, f);
-    return (e: EventoVsl) => m.get(e) ?? { eventos: 0, visitantes: 0 };
-  }, [dados]);
+    // Cada telefone é uma pessoa: o envio vem da tabela de respostas, não dos eventos.
+    m.set("envio", { eventos: respostasNoPeriodo.length, visitantes: respostasNoPeriodo.length });
+    return (e: Etapa["evento"]) => m.get(e) ?? { eventos: 0, visitantes: 0 };
+  }, [dados, respostasNoPeriodo]);
 
   const porDia = useMemo(() => {
     const dias = new Map<string, { acessos: number; cliques: number }>();
@@ -100,11 +145,12 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
   }, [dados]);
 
   const acessos = pessoas("acesso").visitantes;
-  const base: Record<EventoVsl, { valor: number; rotulo: string }> = {
+  const base: Record<Etapa["evento"], { valor: number; rotulo: string }> = {
     acesso: { valor: acessos, rotulo: `${pessoas("acesso").eventos} visualizações da página` },
     play: { valor: acessos, rotulo: "dos acessos" },
     pitch: { valor: pessoas("play").visitantes, rotulo: "de quem deu play" },
     clique: { valor: acessos, rotulo: "dos acessos" },
+    envio: { valor: pessoas("clique").visitantes, rotulo: "de quem clicou no botão" },
   };
 
   const origem = (campo: MetricasVsl["por_origem"][number]["campo"]) =>
@@ -133,8 +179,8 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
 
         {dados && (
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {ETAPAS.map(({ evento, rotulo, Icone }) => {
+            <div className={`grid grid-cols-2 gap-4 ${comFormulario ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+              {etapas.map(({ evento, rotulo, Icone }) => {
                 const valor = pessoas(evento).visitantes;
                 return (
                   <div key={evento} className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
@@ -154,7 +200,7 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide mb-4">Funil</h2>
               <ul className="space-y-4">
-                {ETAPAS.map(({ evento, rotulo }) => {
+                {etapas.map(({ evento, rotulo }) => {
                   const valor = pessoas(evento).visitantes;
                   return (
                     <li key={evento}>
@@ -187,7 +233,7 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
                       <Tooltip
                         cursor={{ fill: "#f1f5f9" }}
                         formatter={(valor, _nome, item) => [
-                          `${valor} (${item.payload.cliques} cliques no WhatsApp)`,
+                          `${valor} (${item.payload.cliques} cliques ${comFormulario ? "no botão" : "no WhatsApp"})`,
                           "Acessos",
                         ]}
                       />
@@ -204,10 +250,19 @@ export default function PainelVsl({ slug, titulo }: { slug: string; titulo: stri
               <TabelaOrigem titulo="Criativo" linhas={origem("utm_content")} />
             </div>
 
+            {comFormulario && (
+              erroRespostas
+                ? <p className="p-4 rounded-lg bg-red-50 text-sm text-red-700">{erroRespostas}</p>
+                : <PainelRespostas slug={slug} respostas={respostasNoPeriodo} />
+            )}
+
             <p className="text-xs text-gray-400">
               Conta pessoas únicas (um id aleatório por navegador, sem dado pessoal). &quot;Deram play&quot; ignora o
-              autoplay mudo. O WhatsApp registra o clique, não o envio da mensagem. Retenção minuto a minuto do
-              vídeo fica no Analytics do Panda.
+              autoplay mudo.{" "}
+              {comFormulario
+                ? "O clique é a abertura do formulário; o envio conta um telefone por pessoa."
+                : "O WhatsApp registra o clique, não o envio da mensagem."}{" "}
+              Retenção minuto a minuto do vídeo fica no Analytics do Panda.
             </p>
           </>
         )}

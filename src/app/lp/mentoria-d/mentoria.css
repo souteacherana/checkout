@@ -158,8 +158,12 @@ html:has(.lp-mentoria) {
   animation: mentoria-surgir 0.5s ease both;
 }
 
-.lp-mentoria .botao-whatsapp {
+.lp-mentoria .botao-oferta {
   display: flex;
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
   align-items: center;
   justify-content: center;
   gap: 12px;
@@ -175,17 +179,17 @@ html:has(.lp-mentoria) {
   transition: background 0.2s ease;
 }
 
-.lp-mentoria .botao-whatsapp svg {
+.lp-mentoria .botao-oferta svg {
   flex: none;
   width: 26px;
   height: 26px;
 }
 
-.lp-mentoria .botao-whatsapp:hover {
+.lp-mentoria .botao-oferta:hover {
   background: var(--verde-hover);
 }
 
-.lp-mentoria .botao-whatsapp:focus-visible {
+.lp-mentoria .botao-oferta:focus-visible {
   outline: 3px solid var(--ouro-texto);
   outline-offset: 4px;
 }
@@ -220,7 +224,7 @@ html:has(.lp-mentoria) {
     animation: none;
   }
 
-  .lp-mentoria .botao-whatsapp {
+  .lp-mentoria .botao-oferta {
     animation: none;
     box-shadow: 0 0 0 6px rgba(12, 143, 47, 0.22);
   }
@@ -240,7 +244,7 @@ html:has(.lp-mentoria) {
     border-radius: 9px;
   }
 
-  .lp-mentoria .botao-whatsapp {
+  .lp-mentoria .botao-oferta {
     padding: 17px 20px;
     font-size: 18px;
   }

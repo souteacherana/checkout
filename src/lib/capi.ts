@@ -62,7 +62,8 @@ export async function sendCapiEvent(
 export async function sendLeadCapi(params: {
   eventId: string | null;
   eventSourceUrl: string | null;
-  email: string;
+  /** Formulários sem e-mail (VSL da Mentoria) mandam só telefone e nome. */
+  email?: string | null;
   telefone: string;
   nome: string;
   campanhaTitulo: string;
@@ -97,7 +98,7 @@ export async function sendLeadCapi(params: {
             event_source_url: params.eventSourceUrl || undefined,
             action_source: 'website',
             user_data: {
-              em: [hash(params.email.trim().toLowerCase())],
+              em: params.email ? [hash(params.email.trim().toLowerCase())] : undefined,
               ph: [hash(telefone)],
               fn: [hash(primeiroNome)],
               fbp: params.fbp || undefined,
