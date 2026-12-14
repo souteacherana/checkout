@@ -27,6 +27,17 @@ export type ParamsMeta = {
 };
 
 /**
+ * URL da página, mandada pelo navegador, inteira ou nada. Nunca cortar: o
+ * fbclid costuma vir no fim, e um pedaço dele vira fbc adulterado (a Meta
+ * acusa "fbclid modificado") e ainda sobrescreve o cookie _fbc que estava bom.
+ */
+export function urlDaPaginaInteira(valor: unknown): string | null {
+  if (typeof valor !== "string") return null;
+  const url = valor.trim();
+  return url && url.length <= 8000 ? url : null;
+}
+
+/**
  * @param urlDaPagina URL da página onde o evento aconteceu. Numa rota de API o
  * fbclid está nela, e não na URL da própria requisição.
  */
@@ -44,7 +55,8 @@ export function lerParamsMeta(request: NextRequest, urlDaPagina?: string | null)
     const builder = new ParamBuilder(DOMINIOS);
     const cookies = builder.processRequest(
       request.headers.get("host") ?? "",
-      Object.fromEntries(busca),
+      // Parâmetro repetido: vale o primeiro, como no pixel.
+      Object.fromEntries([...busca].reverse()),
       Object.fromEntries(request.cookies.getAll().map((c) => [c.name, c.value])),
       null,
       request.headers.get("x-forwarded-for"),

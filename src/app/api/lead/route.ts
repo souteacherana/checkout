@@ -3,7 +3,7 @@ import * as Sentry from '@sentry/nextjs';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { inscreverLead } from '@/lib/mailchimp';
 import { sendLeadCapi } from '@/lib/capi';
-import { gravarCookiesMeta, lerParamsMeta } from '@/lib/meta-params';
+import { gravarCookiesMeta, lerParamsMeta, urlDaPaginaInteira } from '@/lib/meta-params';
 
 /**
  * Captação de lead das landings de campanha.
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ erro: 'Não conseguimos salvar sua inscrição. Tente de novo.' }, { status: 500 });
     }
 
-    const eventSourceUrl = texto(body.eventSourceUrl, 1000);
+    const eventSourceUrl = urlDaPaginaInteira(body.eventSourceUrl);
     // fbc/fbp/IP pelo Parameter Builder da Meta (ver lib/meta-params).
     const meta = lerParamsMeta(request, eventSourceUrl);
 

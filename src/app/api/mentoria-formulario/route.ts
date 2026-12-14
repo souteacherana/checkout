@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import * as Sentry from '@sentry/nextjs';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { sendLeadCapi } from '@/lib/capi';
-import { gravarCookiesMeta, lerParamsMeta } from '@/lib/meta-params';
+import { gravarCookiesMeta, lerParamsMeta, urlDaPaginaInteira } from '@/lib/meta-params';
 import { CAMPANHAS_MENTORIA } from '@/lib/mentoria-form';
 
 /**
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ erro: 'Não conseguimos salvar suas respostas. Tente de novo.' }, { status: 500 });
     }
 
-    const eventSourceUrl = texto(body.eventSourceUrl, 1000);
+    const eventSourceUrl = urlDaPaginaInteira(body.eventSourceUrl);
     const meta = lerParamsMeta(request, eventSourceUrl);
 
     // O navegador dispara o mesmo Lead com este eventId; a Meta junta os dois.
