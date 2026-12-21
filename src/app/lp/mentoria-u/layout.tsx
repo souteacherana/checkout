@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { PLAYER_ORIGIN } from "./_lib/vsl";
-import "./mentoria.css";
+import "../_mentoria/landing.css";
 import "../_mentoria/formulario.css";
 
-// Itálico extra-negrito (800) é o destaque dourado dos criativos.
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Mentoria",
-  description: "Assista ao vídeo e conheça a Mentoria.",
+  title: "Mentoria Partiu 10k",
+  description: "Estruture, venda e escale as suas aulas particulares de idiomas com a Teacher Ana de Araújo.",
   // Público em riseeducacao.com.br/mentoria-u (rewrite do proxy).
   alternates: { canonical: "https://www.riseeducacao.com.br/mentoria-u" },
 };

@@ -71,6 +71,15 @@ export default function PandaVsl({ oferta }: { oferta: ReactNode }) {
     };
   }, []);
 
+  // Os botões do resto da landing e a barra fixa aparecem junto com o do pitch.
+  useEffect(() => {
+    if (!revelado) return;
+    document.documentElement.dataset.pitch = "1";
+    return () => {
+      delete document.documentElement.dataset.pitch;
+    };
+  }, [revelado]);
+
   return (
     <>
       <div className="vsl-moldura">
@@ -91,11 +100,13 @@ export default function PandaVsl({ oferta }: { oferta: ReactNode }) {
           )}
         </div>
       </div>
-      {revelado ? (
-        <div className="vsl-oferta">{oferta}</div>
-      ) : (
-        <p className="vsl-apoio">Assista até o final.</p>
-      )}
+      <div className="lp-acao">
+        {revelado ? (
+          <div className="vsl-oferta">{oferta}</div>
+        ) : (
+          <p className="vsl-apoio">Assista até o final para liberar a sua aplicação.</p>
+        )}
+      </div>
     </>
   );
 }

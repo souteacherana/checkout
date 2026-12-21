@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         hostname: "dtfnsnlwyzhalvu7.public.blob.vercel-storage.com",
         pathname: "/**",
       },
+      // Foto da Ana na landing da Mentoria (lp/_mentoria/Landing).
+      {
+        protocol: "https",
+        hostname: "uf1zryrgsgn1eqk8.public.blob.vercel-storage.com",
+        pathname: "/fotos/**",
+      },
     ],
   },
 

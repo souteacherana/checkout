@@ -4,12 +4,13 @@
 .lp-mentoria .mf-janela {
   width: min(92vw, 460px);
   max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
   margin: auto;
-  padding: 30px 26px 26px;
-  border: 1px solid var(--ouro-linha);
-  border-top: 4px solid var(--ouro);
-  border-radius: 18px;
-  background: #fff;
+  padding: 30px 24px 24px;
+  border: 1px solid rgba(217, 173, 72, 0.5);
+  border-radius: 22px;
+  background: #fffdf7;
   color: var(--tinta);
   box-shadow: 0 24px 60px rgba(30, 24, 8, 0.28);
   overflow-y: auto;
@@ -17,7 +18,7 @@
 }
 
 .lp-mentoria .mf-janela::backdrop {
-  background: rgba(24, 20, 10, 0.55);
+  background: rgba(10, 8, 4, 0.72);
 }
 
 .lp-mentoria .mf-fechar {
@@ -28,13 +29,14 @@
   height: 36px;
   border: 0;
   background: none;
-  color: var(--tinta-suave);
+  color: var(--tinta-2);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
 }
 
 .lp-mentoria .mf-janela h2 {
+  max-width: none;
   margin: 0 0 4px;
   padding-right: 28px;
   font-size: 22px;
@@ -44,7 +46,7 @@
 
 .lp-mentoria .mf-intro {
   margin: 0 0 18px;
-  color: var(--tinta-suave);
+  color: var(--tinta-2);
   font-size: 15px;
 }
 
@@ -61,9 +63,9 @@
   width: 100%;
   margin-top: 5px;
   padding: 12px 14px;
-  border: 1.5px solid #d9d2bf;
-  border-radius: 10px;
-  background: #fffdf8;
+  border: 1.5px solid #e2d8bf;
+  border-radius: 12px;
+  background: #fff;
   color: var(--tinta);
   /* 16px evita o zoom automático do iPhone ao focar. */
   font: inherit;
@@ -74,7 +76,7 @@
 .lp-mentoria .mf-janela input:focus-visible {
   outline: none;
   border-color: var(--ouro);
-  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.28);
+  box-shadow: 0 0 0 4px rgba(217, 173, 72, 0.22);
 }
 
 .lp-mentoria .mf-armadilha {
@@ -100,18 +102,21 @@
   width: 100%;
   padding: 16px 20px;
   border: 0;
-  border-radius: 999px;
-  background: var(--verde);
-  color: #fff;
+  border-radius: 16px;
+  background: linear-gradient(92deg, #fbe9a8 0%, #efcd72 45%, #d4a23a 100%);
+  box-shadow: 0 2px 0 #a97b1f, inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #1b1407;
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: filter 0.2s ease;
 }
 
 .lp-mentoria .mf-enviar:hover:not(:disabled) {
-  background: var(--verde-hover);
+  filter: brightness(1.06);
 }
 
 .lp-mentoria .mf-enviar:disabled {
@@ -126,7 +131,7 @@
 
 .lp-mentoria .mf-pronto p {
   margin: 8px 0 22px;
-  color: var(--tinta-suave);
+  color: var(--tinta-2);
   font-size: 16px;
 }
 
@@ -142,8 +147,8 @@
   height: 56px;
   margin-bottom: 14px;
   border-radius: 50%;
-  background: var(--verde);
-  color: #fff;
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1b1407;
   font-size: 30px;
   font-weight: 800;
 }

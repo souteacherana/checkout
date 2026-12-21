@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { newEventId } from "@/lib/pixel";
+import { ABRIR_FORMULARIO } from "./Acabamento";
 
 /**
  * Botão do pitch + formulário em janela, usados pelas três VSLs da Mentoria
@@ -80,6 +81,17 @@ export default function FormularioMentoria({ campanha, utms, aoAbrir }: Props) {
     janela.current?.showModal();
   };
 
+  // Os botões das seções e da barra fixa pedem a abertura por este evento.
+  const abrirRef = useRef(abrir);
+  useEffect(() => {
+    abrirRef.current = abrir;
+  });
+  useEffect(() => {
+    const aoPedir = () => abrirRef.current();
+    window.addEventListener(ABRIR_FORMULARIO, aoPedir);
+    return () => window.removeEventListener(ABRIR_FORMULARIO, aoPedir);
+  }, []);
+
   const definir = (campo: keyof Campos) => (e: { target: { value: string } }) =>
     setCampos((atual) => ({
       ...atual,
@@ -124,7 +136,7 @@ export default function FormularioMentoria({ campanha, utms, aoAbrir }: Props) {
   return (
     <>
       <button type="button" className="botao-oferta" onClick={abrir}>
-        Quero saber mais sobre a Mentoria
+        Quero entrar na Partiu 10k
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
         </svg>
@@ -138,16 +150,16 @@ export default function FormularioMentoria({ campanha, utms, aoAbrir }: Props) {
         {enviado ? (
           <div className="mf-pronto" role="status">
             <span className="mf-selo" aria-hidden="true">✓</span>
-            <h2 id={`mf-titulo-${campanha}`}>Recebemos suas respostas!</h2>
-            <p>Nossa equipe vai entrar em contato com você em breve.</p>
+            <h2 id={`mf-titulo-${campanha}`}>Aplicação recebida!</h2>
+            <p>O nosso time vai entrar em contato com você.</p>
             <button type="button" className="mf-enviar" onClick={() => janela.current?.close()}>
               Fechar
             </button>
           </div>
         ) : (
           <form onSubmit={enviar} noValidate={false}>
-            <h2 id={`mf-titulo-${campanha}`}>Conte um pouco sobre você</h2>
-            <p className="mf-intro">Preencha para a nossa equipe entrar em contato.</p>
+            <h2 id={`mf-titulo-${campanha}`}>Sua aplicação para a Partiu 10k</h2>
+            <p className="mf-intro">É rapidinho. Depois, o nosso time entra em contato com você.</p>
 
             <label>
               Nome
@@ -162,15 +174,15 @@ export default function FormularioMentoria({ campanha, utms, aoAbrir }: Props) {
               <input type="text" name="instagram" autoComplete="off" autoCapitalize="none" required maxLength={120} placeholder="@seuperfil" value={campos.instagram} onChange={definir("instagram")} />
             </label>
             <label>
-              Número de alunos
+              Quantos alunos você tem hoje?
               <input type="text" name="num_alunos" inputMode="numeric" autoComplete="off" required maxLength={60} placeholder="Ex.: 25" value={campos.num_alunos} onChange={definir("num_alunos")} />
             </label>
             <label>
-              Faturamento
+              Faturamento mensal com aulas
               <input type="text" name="faturamento" autoComplete="off" required maxLength={80} placeholder="Ex.: R$ 5.000 por mês" value={campos.faturamento} onChange={definir("faturamento")} />
             </label>
             <label>
-              Carga horária
+              Carga horária semanal
               <input type="text" name="carga_horaria" autoComplete="off" required maxLength={80} placeholder="Ex.: 20 horas por semana" value={campos.carga_horaria} onChange={definir("carga_horaria")} />
             </label>
 
@@ -183,7 +195,7 @@ export default function FormularioMentoria({ campanha, utms, aoAbrir }: Props) {
               </p>
             )}
             <button type="submit" className="mf-enviar" disabled={enviando}>
-              {enviando ? "Enviando..." : "Enviar"}
+              {enviando ? "Enviando..." : "Enviar minha aplicação"}
             </button>
           </form>
         )}

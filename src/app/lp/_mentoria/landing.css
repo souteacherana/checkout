@@ -1,0 +1,1577 @@
+/*
+ * Landing das VSLs da Mentoria Partiu 10k (D, U e T). Tudo escopado em
+ * .lp-mentoria, porque o layout raiz também serve o checkout e o admin.
+ *
+ * Mobile-first: a base é o celular; telas maiores entram nos min-width do fim.
+ * Seções alternam preto profundo e creme quadriculado; o dourado claro é de
+ * fundo e enfeite, e texto dourado sobre claro usa o tom escuro (contraste).
+ */
+
+html:has(.lp-mentoria) {
+  color-scheme: light;
+  background: #0c0b08;
+  scroll-behavior: smooth;
+}
+
+.lp-mentoria {
+  --noite: #0c0b08;
+  --noite-card: rgba(255, 248, 225, 0.045);
+  --noite-linha: rgba(243, 217, 139, 0.14);
+  --creme: #fbf6ea;
+  --creme-linha: rgba(70, 52, 10, 0.055);
+  --borda: #eadfc2;
+  --tinta: #16130c;
+  --tinta-2: #5d5645;
+  --claro: #f6f0e1;
+  --claro-2: #b8ae96;
+  --ouro: #d9ad48;
+  --ouro-claro: #f5dc8f;
+  --ouro-escuro: #8a6a14;
+  --ouro-texto: #6f540d;
+  --ouro-fundo: #f6ebc9;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lp-mentoria *,
+.lp-mentoria *::before,
+.lp-mentoria *::after {
+  box-sizing: border-box;
+}
+
+.lp-mentoria .lp-progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ouro-escuro), var(--ouro-claro), var(--ouro));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.lp-mentoria section {
+  position: relative;
+  isolation: isolate;
+  padding: 64px 18px;
+}
+
+.lp-mentoria .lp-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.lp-mentoria .lp-estreito {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lp-mentoria .lp-centro {
+  text-align: center;
+}
+
+/* Fundos */
+
+.lp-mentoria .lp-noite {
+  background: radial-gradient(90% 60% at 50% 0, #2a2210 0, var(--noite) 62%);
+  color: var(--claro);
+}
+
+.lp-mentoria .lp-noite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--noite-linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--noite-linha) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0, #000 40%, rgba(0, 0, 0, 0.35));
+  mask-image: radial-gradient(120% 100% at 50% 0, #000 40%, rgba(0, 0, 0, 0.35));
+}
+
+.lp-mentoria .lp-creme {
+  background-color: var(--creme);
+  background-image:
+    linear-gradient(var(--creme-linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--creme-linha) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Tipografia */
+
+.lp-mentoria h1,
+.lp-mentoria h2,
+.lp-mentoria h3 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lp-mentoria h1 {
+  max-width: 15ch;
+  margin: 0 auto;
+  font-size: clamp(33px, 9.2vw, 66px);
+  line-height: 1.04;
+  text-align: center;
+}
+
+.lp-mentoria h1 em {
+  display: block;
+  padding: 0.04em 0 0.08em;
+  background: linear-gradient(100deg, #b8892a 10%, #fbe7a6 32%, #d9ad48 50%, #fff3c7 64%, #b8892a 90%) 0 0 / 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.32em;
+  font-style: normal;
+  line-height: 1;
+  animation: mentoria-brilho-texto 7s linear infinite;
+}
+
+.lp-mentoria h2 {
+  max-width: 20ch;
+  font-size: clamp(28px, 7.4vw, 46px);
+  line-height: 1.08;
+}
+
+.lp-mentoria .lp-centro h2 {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.lp-mentoria h2 em {
+  color: var(--ouro-escuro);
+  font-style: normal;
+}
+
+.lp-mentoria .lp-noite h2 em,
+.lp-mentoria .lp-cartao-final h2 em {
+  background: linear-gradient(100deg, var(--ouro), var(--ouro-claro) 60%, var(--ouro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-mentoria .lp-lead {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  color: var(--tinta-2);
+  font-size: 16px;
+}
+
+.lp-mentoria .lp-centro .lp-lead,
+.lp-mentoria .lp-hero .lp-lead {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.lp-mentoria .lp-noite .lp-lead {
+  color: var(--claro-2);
+}
+
+.lp-mentoria .lp-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--ouro-texto);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .lp-rotulo span {
+  opacity: 0.45;
+}
+
+.lp-mentoria .lp-centro .lp-rotulo {
+  justify-content: center;
+}
+
+.lp-mentoria .lp-noite .lp-rotulo {
+  color: var(--ouro-claro);
+}
+
+/* Botões: o do pitch (.botao-oferta), os das seções e o da barra fixa. */
+
+.lp-mentoria .lp-cta {
+  display: none;
+  max-width: 520px;
+  margin: 34px auto 0;
+  text-align: center;
+}
+
+html[data-pitch] .lp-mentoria .lp-cta {
+  display: block;
+  animation: mentoria-surgir 0.6s var(--curva) both;
+}
+
+html[data-pitch] .lp-mentoria .lp-antes {
+  display: none;
+}
+
+.lp-mentoria .botao-oferta,
+.lp-mentoria .lp-botao {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(92deg, #fbe9a8 0%, #efcd72 45%, #d4a23a 100%);
+  box-shadow:
+    0 22px 50px -20px rgba(245, 205, 110, 0.75),
+    0 2px 0 #a97b1f,
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  color: #1b1407;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: mentoria-pulso 2.8s ease-in-out infinite;
+  transition: transform 0.2s var(--curva), filter 0.2s;
+}
+
+.lp-mentoria .botao-oferta::before,
+.lp-mentoria .lp-botao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%) 220% 0 / 250%
+    100% no-repeat;
+  animation: mentoria-reflexo 3.2s ease-in-out infinite;
+}
+
+.lp-mentoria .botao-oferta svg,
+.lp-mentoria .lp-botao svg {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  animation: mentoria-seta 1.3s ease-in-out infinite;
+}
+
+.lp-mentoria .botao-oferta:active,
+.lp-mentoria .lp-botao:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+.lp-mentoria .botao-oferta:focus-visible,
+.lp-mentoria .lp-botao:focus-visible {
+  outline: 3px solid var(--ouro-claro);
+  outline-offset: 5px;
+}
+
+.lp-mentoria .lp-cta small {
+  display: block;
+  margin-top: 14px;
+  color: var(--tinta-2);
+  font-size: 13px;
+}
+
+.lp-mentoria .lp-noite .lp-cta small,
+.lp-mentoria .lp-cartao-final .lp-cta small {
+  color: var(--claro-2);
+}
+
+/* Hero */
+
+.lp-mentoria .lp-hero {
+  overflow: hidden;
+  padding-top: 30px;
+  padding-bottom: 56px;
+}
+
+.lp-mentoria .lp-hero::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: -1;
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(closest-side, rgba(217, 173, 72, 0.22), transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.lp-mentoria .lp-topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.lp-mentoria .lp-marca {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(243, 217, 139, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 248, 225, 0.04);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .lp-marca b {
+  background: linear-gradient(100deg, var(--ouro), var(--ouro-claro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+}
+
+.lp-mentoria .lp-prova {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 248, 225, 0.06);
+  color: var(--claro-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.lp-mentoria .lp-prova i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1b1407;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.lp-mentoria .lp-hero .lp-lead {
+  max-width: 52ch;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.lp-mentoria .lp-hero .lp-lead strong {
+  color: var(--claro);
+}
+
+/* Apoio do botão do pitch: só aparece junto com ele. */
+.lp-mentoria .lp-dica {
+  display: none;
+  max-width: 520px;
+  margin: 14px auto 0;
+  color: var(--claro-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+html[data-pitch] .lp-mentoria .lp-dica {
+  display: block;
+}
+
+/* Player (PandaVsl) */
+
+.lp-mentoria .vsl-moldura {
+  position: relative;
+  max-width: 880px;
+  margin: 30px auto 0;
+  padding: 7px;
+  border-radius: 22px;
+  background: linear-gradient(
+    140deg,
+    rgba(245, 220, 143, 0.65),
+    rgba(217, 173, 72, 0.12) 35%,
+    rgba(217, 173, 72, 0.08) 65%,
+    rgba(245, 220, 143, 0.55)
+  );
+  box-shadow:
+    0 40px 90px -40px rgba(217, 173, 72, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.lp-mentoria .vsl-player {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0a0906;
+}
+
+.lp-mentoria .vsl-player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.lp-mentoria .vsl-em-breve {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  color: #e7d3a1;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .vsl-apoio,
+.lp-mentoria .lp-apoio {
+  margin: 22px auto 0;
+  color: var(--claro-2);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lp-mentoria .vsl-apoio::after,
+.lp-mentoria .lp-apoio::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--ouro), transparent) 0 0 / 200% 100%;
+  animation: mentoria-correr 1.8s linear infinite;
+}
+
+.lp-mentoria .vsl-oferta {
+  max-width: 520px;
+  margin: 34px auto 0;
+  animation: mentoria-surgir 0.6s var(--curva) both;
+}
+
+/* Dores */
+
+.lp-mentoria .lp-dores {
+  display: grid;
+  gap: 12px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.lp-mentoria .lp-dores li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 34px -30px rgba(90, 65, 10, 0.55);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lp-mentoria .lp-dores b {
+  flex: none;
+  padding-top: 2px;
+  color: var(--ouro-texto);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+/* Faixa dourada */
+
+.lp-mentoria .lp-faixa {
+  padding: 44px 18px;
+  background: linear-gradient(100deg, #cfa548, #eccd7a 30%, #f8e3a0 50%, #e8c56e 70%, #cfa548);
+  color: #17120a;
+  text-align: center;
+}
+
+.lp-mentoria .lp-faixa p {
+  max-width: 24ch;
+  margin: 0 auto;
+  font-size: clamp(24px, 6.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-mentoria .lp-faixa p span {
+  display: block;
+  color: #4a3509;
+}
+
+/* Depoimentos: carrossel com barra de progresso e setas. */
+
+.lp-mentoria .lp-trilho {
+  display: grid;
+  grid-auto-columns: 80%;
+  grid-auto-flow: column;
+  align-items: start;
+  gap: 14px;
+  margin: 34px -18px 0;
+  padding: 4px 18px 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lp-mentoria .lp-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-mentoria .lp-trilho:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 4px;
+}
+
+.lp-mentoria .lp-print {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--noite-linha);
+  border-radius: 20px;
+  background: var(--noite-card);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  scroll-snap-align: start;
+}
+
+.lp-mentoria .lp-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.lp-mentoria .lp-navegar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.lp-mentoria .lp-barra-trilho {
+  flex: 1;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lp-mentoria .lp-barra-trilho i {
+  display: block;
+  width: 30%;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ouro), var(--ouro-claro));
+  transition: transform 0.25s var(--curva), width 0.25s;
+}
+
+.lp-mentoria .lp-setas {
+  display: flex;
+  gap: 8px;
+}
+
+.lp-mentoria .lp-setas button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--noite-linha);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--claro);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.lp-mentoria .lp-setas svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* O que você recebe */
+
+.lp-mentoria .lp-itens {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.lp-mentoria .lp-item {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 44px -36px rgba(90, 65, 10, 0.6);
+  transition: transform 0.3s var(--curva), box-shadow 0.3s, border-color 0.3s;
+}
+
+.lp-mentoria .lp-arte {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 132px;
+  padding: 22px 20px;
+  background: radial-gradient(120% 120% at 100% 0, #fdf3d3, var(--ouro-fundo));
+}
+
+.lp-mentoria .lp-arte::before,
+.lp-mentoria .lp-arte::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(138, 106, 20, 0.16);
+  border-radius: 50%;
+}
+
+.lp-mentoria .lp-arte::after {
+  top: -10px;
+  right: -10px;
+  width: 110px;
+  height: 110px;
+}
+
+.lp-mentoria .lp-item.lp-escuro .lp-arte {
+  background: radial-gradient(120% 120% at 100% 0, #2d2512, #120f08);
+}
+
+.lp-mentoria .lp-item.lp-escuro .lp-arte::before,
+.lp-mentoria .lp-item.lp-escuro .lp-arte::after {
+  border-color: rgba(245, 220, 143, 0.16);
+}
+
+.lp-mentoria .lp-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--noite);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  color: var(--ouro-claro);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.lp-mentoria .lp-item.lp-escuro .lp-num {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1b1407;
+}
+
+.lp-mentoria .lp-icone {
+  order: 2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-left: auto;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f2d98c, #d9ad48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 14px 26px -14px rgba(138, 106, 20, 0.8);
+  color: #2a1f08;
+  animation: mentoria-flutua 5s ease-in-out infinite;
+}
+
+.lp-mentoria .lp-item:nth-child(2n) .lp-icone {
+  animation-delay: -2.5s;
+}
+
+.lp-mentoria .lp-icone svg {
+  width: 26px;
+  height: 26px;
+}
+
+.lp-mentoria .lp-arte strong {
+  position: relative;
+  margin-top: 34px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lp-mentoria .lp-item.lp-escuro .lp-arte strong {
+  color: #fff;
+}
+
+.lp-mentoria .lp-arte small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ouro-texto);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .lp-item.lp-escuro .lp-arte small {
+  color: var(--ouro-claro);
+}
+
+.lp-mentoria .lp-corpo {
+  padding: 16px 20px 20px;
+}
+
+.lp-mentoria .lp-chip {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: #f8efcf;
+  color: var(--ouro-texto);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .lp-item p {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+/* Trilha */
+
+.lp-mentoria .lp-fases {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.lp-mentoria .lp-fase {
+  padding: 24px 22px 22px;
+  border: 1px solid var(--noite-linha);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 248, 225, 0.06), rgba(255, 248, 225, 0.02));
+}
+
+.lp-mentoria .lp-fase > span {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1b1407;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lp-mentoria .lp-fase h3 {
+  color: #fff;
+  font-size: 24px;
+}
+
+.lp-mentoria .lp-fase ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-mentoria .lp-fase li {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--claro-2);
+  font-size: 14px;
+}
+
+.lp-mentoria .lp-fase li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--ouro);
+  transform: rotate(45deg);
+}
+
+/* Casos */
+
+.lp-mentoria .lp-casos {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.lp-mentoria .lp-caso {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 44px -36px rgba(90, 65, 10, 0.6);
+  transition: transform 0.3s var(--curva), box-shadow 0.3s, border-color 0.3s;
+}
+
+.lp-mentoria .lp-quem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.lp-mentoria .lp-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2d98c, #d9ad48);
+  box-shadow: 0 0 0 3px var(--ouro-fundo);
+  color: #2a1f08;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.lp-mentoria .lp-caso p {
+  flex: 1;
+  margin: 16px 0 0;
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.lp-mentoria .lp-metrica {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #e4d6af;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lp-mentoria .lp-metrica span {
+  display: block;
+  color: #6f6654;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.lp-mentoria .lp-metrica strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--ouro-escuro);
+  font-size: clamp(21px, 6vw, 25px);
+  line-height: 1.15;
+}
+
+.lp-mentoria .lp-metrica svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ouro);
+}
+
+.lp-mentoria .lp-placas {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: var(--noite);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+  color: var(--claro);
+}
+
+.lp-mentoria .lp-placas b {
+  flex: none;
+  background: linear-gradient(100deg, var(--ouro), var(--ouro-claro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.lp-mentoria .lp-placas span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Garantia */
+
+.lp-mentoria .lp-garantia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 22px;
+  border: 1px solid var(--noite-linha);
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255, 248, 225, 0.08), rgba(255, 248, 225, 0.02));
+  text-align: center;
+}
+
+.lp-mentoria .lp-selo {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #f5dc8f, #b8892a, #f5dc8f, #b8892a, #f5dc8f);
+  box-shadow: 0 20px 50px -20px rgba(217, 173, 72, 0.7);
+}
+
+.lp-mentoria .lp-selo::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #16120a;
+}
+
+.lp-mentoria .lp-selo::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(245, 220, 143, 0.45);
+  border-radius: 50%;
+  animation: mentoria-gira 24s linear infinite;
+}
+
+.lp-mentoria .lp-selo svg {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  color: var(--ouro-claro);
+}
+
+.lp-mentoria .lp-garantia .lp-rotulo {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.lp-mentoria .lp-garantia h3 {
+  color: #fff;
+  font-size: 30px;
+}
+
+.lp-mentoria .lp-garantia h3 em {
+  color: var(--ouro-claro);
+  font-style: normal;
+}
+
+.lp-mentoria .lp-garantia p {
+  max-width: 46ch;
+  margin: 8px 0 0;
+  color: var(--claro-2);
+  font-size: 15px;
+}
+
+/* Quem conduz */
+
+.lp-mentoria .lp-sobre {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+  margin-top: 64px;
+}
+
+.lp-mentoria .lp-foto {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+}
+
+.lp-mentoria .lp-foto::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  border-radius: 34px;
+  background: radial-gradient(closest-side, rgba(217, 173, 72, 0.45), transparent);
+  animation: mentoria-respirar 4s ease-in-out infinite;
+}
+
+.lp-mentoria .lp-foto img {
+  border: 1px solid rgba(245, 220, 143, 0.4);
+  border-radius: 26px;
+  object-fit: cover;
+  object-position: 37% 30%;
+}
+
+.lp-mentoria .lp-foto figcaption {
+  position: absolute;
+  right: -6px;
+  bottom: 18px;
+  max-width: 190px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.6);
+  color: #1b1407;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  animation: mentoria-flutua 5s ease-in-out infinite;
+}
+
+.lp-mentoria .lp-foto figcaption b {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.lp-mentoria .lp-sobre h2 {
+  max-width: none;
+}
+
+.lp-mentoria .lp-sobre p {
+  margin: 14px 0 0;
+  color: var(--claro-2);
+  font-size: 15px;
+}
+
+/* Para quem é */
+
+.lp-mentoria .lp-perfis {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.lp-mentoria .lp-perfil {
+  padding: 24px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 44px -36px rgba(90, 65, 10, 0.6);
+  transition: transform 0.3s var(--curva), box-shadow 0.3s, border-color 0.3s;
+}
+
+.lp-mentoria .lp-perfil strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.lp-mentoria .lp-perfil p {
+  margin: 6px 0 0;
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.lp-mentoria .lp-perfil i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--ouro-fundo);
+  color: var(--ouro-escuro);
+}
+
+.lp-mentoria .lp-perfil svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lp-mentoria .lp-perfil.lp-destaque {
+  border-color: transparent;
+  background: radial-gradient(120% 100% at 0 0, #3a2e12, #120f08 70%);
+  box-shadow: 0 30px 60px -30px rgba(90, 65, 10, 0.9);
+  color: var(--claro);
+}
+
+.lp-mentoria .lp-perfil.lp-destaque strong {
+  color: var(--ouro-claro);
+}
+
+.lp-mentoria .lp-perfil.lp-destaque p {
+  color: var(--claro-2);
+}
+
+.lp-mentoria .lp-perfil.lp-destaque i {
+  background: linear-gradient(135deg, var(--ouro-claro), var(--ouro));
+  color: #1b1407;
+}
+
+/* Como é a aplicação */
+
+.lp-mentoria .lp-passos {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.lp-mentoria .lp-passos li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.lp-mentoria .lp-passos li::before {
+  content: counter(passo);
+  counter-increment: passo;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--noite);
+  color: var(--ouro-claro);
+  font-weight: 900;
+}
+
+.lp-mentoria .lp-passos strong {
+  display: block;
+  font-size: 16px;
+}
+
+.lp-mentoria .lp-passos span {
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+/* Chamada final */
+
+.lp-mentoria .lp-final {
+  padding-top: 0;
+  padding-bottom: 84px;
+}
+
+.lp-mentoria .lp-cartao-final {
+  position: relative;
+  overflow: hidden;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 46px 22px 40px;
+  border-radius: 30px;
+  background: radial-gradient(80% 70% at 50% 0, #33280f, #0e0c07 70%);
+  box-shadow: 0 50px 90px -50px rgba(60, 40, 0, 0.9);
+  color: var(--claro);
+  text-align: center;
+}
+
+.lp-mentoria .lp-cartao-final > *:not(.lp-brilhos) {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-mentoria .lp-cartao-final h2 {
+  max-width: 18ch;
+  margin: 18px auto 0;
+  color: #fff;
+}
+
+.lp-mentoria .lp-cartao-final .lp-lead {
+  margin: 16px auto 0;
+  color: var(--claro-2);
+}
+
+.lp-mentoria .lp-brilhos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lp-mentoria .lp-brilhos i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ouro-claro);
+  box-shadow: 0 0 10px 2px rgba(245, 220, 143, 0.6);
+  animation: mentoria-cintila 3.6s ease-in-out infinite;
+}
+
+.lp-mentoria .lp-rodape {
+  padding: 26px 18px 30px;
+  background: #080705;
+  color: #958c74;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Barra fixa (celular): depois do pitch, quando nenhum outro botão está na tela. */
+
+.lp-mentoria .lp-barra {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(12, 11, 8, 0), rgba(12, 11, 8, 0.92) 30%);
+  transform: translateY(120%);
+  visibility: hidden;
+  transition: transform 0.35s var(--curva), visibility 0s 0.35s;
+}
+
+.lp-mentoria .lp-barra.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s var(--curva);
+}
+
+html:not([data-pitch]) .lp-mentoria .lp-barra {
+  display: none;
+}
+
+.lp-mentoria .lp-barra .lp-botao {
+  min-height: 54px;
+  font-size: 14px;
+}
+
+/* Entrada ao rolar: .animar só existe com JavaScript e movimento liberado. */
+
+.lp-mentoria.animar .surge {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.7s var(--curva), translate 0.7s var(--curva);
+}
+
+.lp-mentoria.animar .lp-item.surge,
+.lp-mentoria.animar .lp-caso.surge,
+.lp-mentoria.animar .lp-perfil.surge {
+  transition:
+    opacity 0.7s var(--curva),
+    translate 0.7s var(--curva),
+    transform 0.3s var(--curva),
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+
+.lp-mentoria.animar .surge.in {
+  opacity: 1;
+  translate: none;
+}
+
+.lp-mentoria.animar .lp-grade > .surge:nth-child(2) { transition-delay: 0.07s; }
+.lp-mentoria.animar .lp-grade > .surge:nth-child(3) { transition-delay: 0.14s; }
+.lp-mentoria.animar .lp-grade > .surge:nth-child(4) { transition-delay: 0.21s; }
+.lp-mentoria.animar .lp-grade > .surge:nth-child(5) { transition-delay: 0.28s; }
+.lp-mentoria.animar .lp-grade > .surge:nth-child(6) { transition-delay: 0.35s; }
+
+@keyframes mentoria-brilho-texto {
+  to { background-position: 240% 0; }
+}
+
+@keyframes mentoria-reflexo {
+  0%, 40% { background-position: 220% 0; }
+  80%, 100% { background-position: -120% 0; }
+}
+
+@keyframes mentoria-pulso {
+  0%, 70%, 100% { transform: scale(1); }
+  78% { transform: scale(1.035); }
+  86% { transform: scale(0.995); }
+  93% { transform: scale(1.02); }
+}
+
+@keyframes mentoria-seta {
+  50% { transform: translateX(5px); }
+}
+
+@keyframes mentoria-correr {
+  to { background-position: -200% 0; }
+}
+
+@keyframes mentoria-flutua {
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes mentoria-gira {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mentoria-respirar {
+  50% { opacity: 0.45; }
+}
+
+@keyframes mentoria-cintila {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mentoria-surgir {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Telas estreitas: o texto do botão cabe numa linha a partir de 351px. */
+
+@media (max-width: 420px) {
+  .lp-mentoria .botao-oferta,
+  .lp-mentoria .lp-botao {
+    gap: 8px;
+    padding: 16px 12px;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 351px) {
+  .lp-mentoria .botao-oferta,
+  .lp-mentoria .lp-botao {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .lp-mentoria .lp-cartao-final {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .lp-mentoria .lp-icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .lp-mentoria .lp-icone svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .lp-mentoria .lp-arte strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .lp-mentoria .lp-arte strong {
+    font-size: 17px;
+  }
+}
+
+/* Telas maiores */
+
+@media (min-width: 700px) {
+  .lp-mentoria .lp-trilho {
+    grid-auto-columns: calc((100% - 28px) / 2.6);
+    margin: 34px 0 0;
+    padding: 4px 0 10px;
+    scroll-padding: 0;
+  }
+
+  .lp-mentoria .lp-dores {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-mentoria .lp-dores li:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: calc(50% - 6px);
+  }
+
+  .lp-mentoria .lp-itens {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-mentoria .lp-arte {
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lp-mentoria .lp-icone {
+    order: 0;
+    width: 66px;
+    height: 66px;
+    margin-left: 34px;
+    border-radius: 18px;
+  }
+
+  .lp-mentoria .lp-icone svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lp-mentoria .lp-arte strong {
+    margin-top: 0;
+  }
+
+  .lp-mentoria .lp-casos,
+  .lp-mentoria .lp-perfis,
+  .lp-mentoria .lp-passos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lp-mentoria .lp-garantia {
+    flex-direction: row;
+    gap: 30px;
+    padding: 34px 36px;
+    text-align: left;
+  }
+
+  .lp-mentoria .lp-garantia .lp-rotulo {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 900px) {
+  .lp-mentoria section {
+    padding: 110px 24px;
+  }
+
+  .lp-mentoria .lp-hero {
+    padding-top: 40px;
+    padding-bottom: 90px;
+  }
+
+  .lp-mentoria .lp-final {
+    padding-top: 0;
+    padding-bottom: 110px;
+  }
+
+  .lp-mentoria .lp-faixa {
+    padding: 60px 24px;
+  }
+
+  .lp-mentoria .botao-oferta,
+  .lp-mentoria .lp-botao {
+    min-height: 68px;
+    font-size: 16px;
+  }
+
+  .lp-mentoria .lp-fases {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lp-mentoria .lp-sobre {
+    grid-template-columns: 340px 1fr;
+    gap: 56px;
+    margin-top: 90px;
+  }
+
+  .lp-mentoria .lp-foto {
+    max-width: none;
+  }
+
+  .lp-mentoria .lp-arte {
+    min-height: 150px;
+  }
+
+  .lp-mentoria .lp-passos::before {
+    content: "";
+    position: absolute;
+    top: 38px;
+    right: 16%;
+    left: 16%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #d9c391 0 8px, transparent 8px 14px);
+  }
+
+  .lp-mentoria .lp-passos li {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .lp-mentoria .lp-cartao-final {
+    padding: 70px 48px 60px;
+  }
+
+  .lp-mentoria .lp-barra {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .lp-mentoria .lp-item:hover,
+  .lp-mentoria .lp-caso:hover,
+  .lp-mentoria .lp-perfil:hover {
+    border-color: #dcc184;
+    box-shadow: 0 34px 54px -34px rgba(90, 65, 10, 0.7);
+    transform: translateY(-6px);
+  }
+
+  .lp-mentoria .botao-oferta:hover,
+  .lp-mentoria .lp-botao:hover {
+    filter: brightness(1.06) saturate(1.1);
+  }
+
+  .lp-mentoria .lp-setas button:hover {
+    border-color: var(--ouro);
+    background: rgba(245, 220, 143, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lp-mentoria) {
+    scroll-behavior: auto;
+  }
+
+  .lp-mentoria *,
+  .lp-mentoria *::before,
+  .lp-mentoria *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
