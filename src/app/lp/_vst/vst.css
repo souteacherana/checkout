@@ -1,0 +1,747 @@
+/*
+ * Vivendo Só de Turmas: landing (/vst) e VSL (/vstvsl).
+ *
+ * Desenho inspirado na página de referência da campanha (ver Landing.tsx),
+ * com as cores do VST. O dourado é só do botão: nada mais na página disputa
+ * com ele. Tudo escopado em .vst: o layout raiz também serve checkout e admin.
+ *
+ * Mobile primeiro: as regras base são do celular; as de tela larga vêm nos
+ * @media (min-width).
+ */
+
+.vst,
+.vst *,
+.vst *::before,
+.vst *::after {
+  box-sizing: border-box;
+}
+
+.vst {
+  --noite: #04121f;
+  --navy: #0a2640;
+  --navy-2: #12456f;
+  --azul: #0b6fb0;
+  --azul-claro: #7fd0ff;
+  --creme: #fbf6ea;
+  --tinta: #0a1a28;
+  --tinta-2: #465564;
+  --claro-2: #cfdde9;
+
+  min-height: 100vh;
+  font-family: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--tinta);
+  background: var(--creme);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* :where() zera a especificidade: qualquer classe abaixo vence o reset. */
+:where(.vst) :where(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.vst) :where(ol, ul) {
+  list-style: none;
+}
+
+.vst h1,
+.vst h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.vst h2 {
+  font-size: clamp(1.95rem, 7.6vw, 3rem);
+}
+
+.vst h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.vst p {
+  text-wrap: pretty;
+}
+
+/* Destaque em degradê: azul no papel, azul-claro nas seções escuras. */
+.vst em {
+  font-style: normal;
+  color: transparent;
+  background: linear-gradient(90deg, #075a94, #1590dc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.vst-hero em,
+.vst-escuro em,
+.vst-final em {
+  background-image: linear-gradient(90deg, #38acf5, #a6e0ff);
+}
+
+.vst .wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .vst .wrap {
+    padding-inline: 40px;
+  }
+}
+
+.vst-sec {
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+.vst-papel {
+  background-color: var(--creme);
+  background-image:
+    linear-gradient(rgba(10, 38, 64, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 38, 64, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.vst-escuro {
+  color: #fff;
+  background: radial-gradient(90% 70% at 50% 0%, var(--navy-2), var(--navy) 45%, var(--noite) 100%);
+}
+
+.vst-topo {
+  max-width: 800px;
+  margin: 0 auto clamp(32px, 5vw, 56px);
+  text-align: center;
+}
+
+.vst-topo p {
+  max-width: 60ch;
+  margin: 18px auto 0;
+  font-size: 1.125rem;
+  color: var(--tinta-2);
+}
+
+.vst-escuro .vst-topo p {
+  color: var(--claro-2);
+}
+
+.vst-cartao {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(10, 38, 64, 0.06), 0 14px 32px -16px rgba(10, 38, 64, 0.22);
+}
+
+.vst-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, var(--navy-2), var(--navy));
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vst-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  /* O SVG é azul-escuro; nas seções escuras ele vai branco. */
+  filter: brightness(0) invert(1);
+}
+
+/* ░░ BOTÃO ░░ */
+.vst-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.vst-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 16px 32px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #ffe07a, #f2b32c);
+  box-shadow: 0 16px 36px -14px rgba(242, 179, 44, 0.65);
+  color: #1b1302;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vst-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.vst-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -14px rgba(242, 179, 44, 0.8);
+}
+
+.vst-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.vst-btn:active {
+  transform: none;
+}
+
+.vst-btn:focus-visible {
+  outline: 3px solid #1590dc;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .vst-cta {
+    align-items: flex-start;
+  }
+
+  .vst-btn {
+    min-width: 320px;
+  }
+}
+
+.vst-cta--centro {
+  margin-top: clamp(36px, 4vw, 52px);
+}
+
+@media (min-width: 640px) {
+  .vst-cta--centro {
+    align-items: center;
+  }
+}
+
+/* VSL: os botões do corpo da página só aparecem depois do pitch. */
+.vst[data-vsl] .vst-cta {
+  display: none;
+}
+
+html[data-pitch="1"] .vst[data-vsl] .vst-cta {
+  display: flex;
+}
+
+/* ░░ HERO DE FOTO INTEIRA ░░ */
+.vst-hero {
+  position: relative;
+  color: #fff;
+}
+
+.vst-hero--foto {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--noite);
+}
+
+.vst-hero__foto {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 66%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Escurece só onde o texto entra; o rosto fica limpo. */
+.vst-hero--foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 18, 31, 0) 22%,
+    rgba(4, 18, 31, 0.72) 42%,
+    var(--noite) 62%
+  );
+}
+
+.vst-hero--foto .wrap {
+  position: relative;
+  z-index: 2;
+  padding-top: 120px;
+  padding-bottom: 28px;
+}
+
+.vst-hero__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.vst-hero__texto .vst-logo {
+  width: 138px;
+}
+
+.vst-hero__texto .vst-cta {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.vst-hero h1 {
+  font-size: clamp(1.6rem, 7.4vw, 2.6rem);
+}
+
+.vst-hero h1 em {
+  white-space: nowrap;
+}
+
+.vst-hero__sub {
+  font-size: 0.975rem;
+  line-height: 1.45;
+  color: #dbe7f1;
+}
+
+.vst-hero__sub b {
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .vst-hero__texto .vst-cta {
+    align-items: center;
+  }
+
+  .vst-hero__sub {
+    max-width: 56ch;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .vst-hero--foto {
+    align-items: center;
+    min-height: min(100vh, 900px);
+    min-height: min(100svh, 900px);
+  }
+
+  .vst-hero__foto {
+    height: 100%;
+    object-position: 74% 24%;
+  }
+
+  .vst-hero--foto::before {
+    background:
+      linear-gradient(90deg, rgba(4, 18, 31, 0.94) 0%, rgba(4, 18, 31, 0.82) 34%, rgba(4, 18, 31, 0) 64%),
+      linear-gradient(0deg, rgba(4, 18, 31, 0.7), rgba(4, 18, 31, 0) 26%);
+  }
+
+  .vst-hero--foto .wrap {
+    padding-block: 40px;
+  }
+
+  .vst-hero__texto {
+    align-items: flex-start;
+    gap: clamp(16px, 2.8vh, 24px);
+    width: 50%;
+    text-align: left;
+  }
+
+  .vst-hero__texto .vst-logo {
+    width: clamp(150px, 26vh, 210px);
+  }
+
+  .vst-hero__texto .vst-cta {
+    align-items: flex-start;
+  }
+
+  .vst-hero h1 {
+    font-size: clamp(2.3rem, min(4.2vw, 7.6vh), 3.7rem);
+    line-height: 1.04;
+  }
+}
+
+/* Celular baixo: o logo sobe pro canto pra não cobrir o rosto. */
+@media (max-width: 899px) and (max-height: 660px) {
+  .vst-hero--foto .vst-logo {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    width: 96px;
+  }
+
+  .vst-hero--foto .wrap {
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+  }
+}
+
+/* ░░ HERO DA VSL ░░ */
+.vst-hero--vsl {
+  text-align: center;
+}
+
+.vst-hero--vsl .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 1040px;
+  padding-block: 28px 64px;
+}
+
+.vst-hero--vsl .vst-logo {
+  width: 132px;
+}
+
+@media (min-width: 900px) {
+  .vst-hero--vsl .wrap {
+    gap: 26px;
+    padding-block: 36px 96px;
+  }
+
+  .vst-hero--vsl .vst-logo {
+    width: 170px;
+  }
+
+  .vst-hero--vsl h1 {
+    max-width: 24ch;
+    font-size: clamp(2.2rem, 3.6vw, 3rem);
+  }
+
+  /* O player inteiro cabe na 1ª tela, sem ficar pequeno demais. */
+  .vst-player-moldura {
+    max-width: max(600px, calc((100vh - 330px) * 16 / 9));
+    max-width: max(600px, calc((100svh - 330px) * 16 / 9));
+  }
+}
+
+.vst-player-moldura {
+  width: 100%;
+}
+
+.vst-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(rgba(4, 18, 31, 0.55), rgba(4, 18, 31, 0.55)), url("/lp/vst/turma.webp") center / cover;
+  box-shadow: 0 0 0 1px rgba(127, 208, 255, 0.22), 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.vst-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vst-player__vazio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vst-player__vazio svg {
+  width: 84px;
+  height: 84px;
+  padding: 20px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffe07a, #f2b32c);
+  color: #1b1302;
+}
+
+.vst-oferta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.vst-oferta .vst-cta {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .vst-oferta .vst-cta {
+    align-items: center;
+  }
+}
+
+/* ░░ CRENÇAS ░░ */
+.vst-crencas {
+  display: grid;
+  gap: 20px;
+}
+
+.vst-crencas__foto {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.vst-crencas__foto img {
+  object-fit: cover;
+  object-position: 38% 30%;
+}
+
+.vst-crencas ul {
+  display: grid;
+  gap: 12px;
+}
+
+.vst-crencas li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.vst-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fde8e5;
+  color: #c2362c;
+}
+
+.vst-x svg {
+  width: 22px;
+  height: 22px;
+}
+
+.vst-virada {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: linear-gradient(100deg, #075a94, #0b7cc4);
+  color: #fff;
+  text-align: center;
+}
+
+.vst-virada b {
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.vst-virada span {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.vst-virada strong {
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .vst-crencas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .vst-crencas__foto {
+    aspect-ratio: auto;
+  }
+
+  .vst-crencas li {
+    min-height: 78px;
+    padding: 18px 22px;
+    font-size: 1.1875rem;
+  }
+
+  .vst-virada {
+    margin-top: 24px;
+    padding: 44px 40px;
+  }
+}
+
+/* ░░ MÉTODO ░░ */
+.vst-passos {
+  display: grid;
+  gap: 16px;
+}
+
+.vst-passo {
+  overflow: hidden;
+  border: 1px solid rgba(127, 208, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(127, 208, 255, 0.07);
+}
+
+.vst-passo__foto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.vst-passo__foto img {
+  object-fit: cover;
+}
+
+.vst-passo__foto .vst-num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  box-shadow: 0 6px 16px rgba(4, 18, 31, 0.45);
+}
+
+.vst-passo__texto {
+  padding: 22px 22px 26px;
+}
+
+.vst-passo h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.vst-passo p {
+  margin-top: 6px;
+  color: var(--claro-2);
+}
+
+@media (min-width: 900px) {
+  /* 2 cards largos em cima, 3 embaixo. */
+  .vst-passos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .vst-passo {
+    grid-column: span 2;
+  }
+
+  .vst-passo:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .vst-passo__texto {
+    padding: 26px 26px 30px;
+  }
+}
+
+/* ░░ CONQUISTAS ░░ */
+.vst-conquistas {
+  display: grid;
+  gap: 16px;
+}
+
+.vst-conquistas li {
+  padding: 24px;
+}
+
+.vst-conquistas h3 {
+  margin-top: 18px;
+}
+
+.vst-conquistas p {
+  margin-top: 8px;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 640px) {
+  .vst-conquistas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .vst-conquistas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .vst-conquistas li {
+    padding: 30px;
+  }
+}
+
+/* ░░ CARTÃO FINAL ░░ */
+.vst-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(56px, 8vw, 104px);
+  padding: 56px 20px 40px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(4, 18, 31, 0.6), rgba(4, 18, 31, 0.9) 70%),
+    url("/lp/vst/turma.webp") center 30% / cover;
+  color: #fff;
+  text-align: center;
+}
+
+.vst-final h2 {
+  margin-top: 28px;
+  font-size: clamp(2.2rem, 9.4vw, 4rem);
+}
+
+.vst-final .vst-cta {
+  width: 100%;
+}
+
+.vst-seguro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #dbe7f1;
+}
+
+.vst-seguro svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (min-width: 900px) {
+  .vst-final {
+    padding: 96px 48px 72px;
+  }
+
+  .vst-final .vst-logo {
+    width: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vst-btn,
+  .vst-btn svg {
+    transition: none;
+  }
+}
