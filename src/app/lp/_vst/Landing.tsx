@@ -14,6 +14,10 @@ import { LOGO } from "./config";
  * Fora da copy, só o texto do botão ("Quero participar", o mesmo do
  * vst10.html), que a copy não define.
  *
+ * "Quem é a Teacher Ana?" também não vem do docx: foi pedida depois, e o texto
+ * é o das páginas /black e /pht, palavra por palavra, mais o parágrafo final
+ * (Rise Educação, 2 mil professores e Imersão Rise), pedido para esta página.
+ *
  * O desenho segue a página de referência da campanha
  * (comunicadoresmagneticos.com.br/downsell-vnds-cm-c07/v1), sem nada
  * natalino: hero de foto inteira, papel quadriculado alternando com seções
@@ -27,6 +31,8 @@ import { LOGO } from "./config";
 /** Galeria de fotos no Vercel Blob (host liberado no next.config.ts). */
 const FOTOS = "https://uf1zryrgsgn1eqk8.public.blob.vercel-storage.com/fotos/grande";
 const FOTO_CRENCAS = `${FOTOS}/2024D2-107-oeTbjZmEFlEDbBo5NBuEnJdOy8UYyr.jpg`;
+
+const FOTO_BIO = `${FOTOS}/DSC09545-1DYlzR5rM0Gx9Thsnz4teKxcIhHMih.jpg`;
 
 /** Os 5 passos da copy, em título + descrição, cada um com a sua foto. */
 const PASSOS: { titulo: string; descricao: string; foto: string; foco: string }[] = [
@@ -292,6 +298,33 @@ export default function Landing({ video }: { video?: ReactNode }) {
                 pagamento seguro
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="vst-sec vst-escuro">
+        <div className="wrap vst-bio">
+          <div className="vst-bio__foto">
+            <Image src={FOTO_BIO} alt="Teacher Ana de Araújo" fill sizes="(min-width: 900px) 460px, 92vw" />
+          </div>
+          <div className="vst-bio__texto">
+            <h2>
+              Quem é a <em>Teacher Ana?</em>
+            </h2>
+            <p className="vst-bio__abertura">Ana é esposa, mãe, empresária e mentora.</p>
+            <p>
+              Começou a viver de aulas particulares para se tornar mãe e poder passar mais tempo com suas filhas. Essa
+              mudança de vida a fez estruturar um negócio de aulas particulares que se tornou sustentável e crescente
+              ao longo dos anos.
+            </p>
+            <p>
+              Desde 2021 no digital, ela auxilia professores particulares a estruturarem e se organizarem para crescer
+              como professores empreendedores e poderem viver fazendo aquilo que mais amam sendo bem pagos por isso!
+            </p>
+            <p>
+              Fundadora da Rise Educação, por onde já passaram <b>mais de 2 mil professores</b>, Ana também realiza a
+              Imersão Rise, hoje o <b>maior evento presencial para professores de idiomas do Brasil</b>.
+            </p>
           </div>
         </div>
       </section>
